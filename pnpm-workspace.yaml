@@ -1,6 +1,11 @@
 packages:
-  - "apps/*"
-  - "packages/*"
-  - "services/oracle"
+  - 'apps/*'
+  - 'packages/*'
+  - 'services/oracle'
+
 allowBuilds:
+  '@prisma/engines': true
+  '@scarf/scarf': false
   esbuild: true
+  prisma: true
+  protobufjs: false
