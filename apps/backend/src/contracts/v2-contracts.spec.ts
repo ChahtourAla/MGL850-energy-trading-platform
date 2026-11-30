@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { validateV2, type V2Contracts, type V2Kind } from '../../scripts/b21-v2-validator.mjs';
+import { validateV2, type V2Contracts, type V2Kind } from '../../scripts/market-schema-validator.mjs';
 
 describe('B21 V2 TypeScript contracts', () => {
   it('types and validates each shared positive example', () => {

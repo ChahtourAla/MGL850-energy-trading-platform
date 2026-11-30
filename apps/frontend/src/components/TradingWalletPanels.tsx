@@ -1,5 +1,5 @@
-import B27LiveTeusdBalance from './B27LiveTeusdBalance';
-import B27OnchainVerification from './B27OnchainVerification';
+import LiveTokenBalance from './LiveTokenBalance';
+import OnchainVerification from './OnchainVerification';
 
 type TradingTotals = {
   confirmedTrades: number;
@@ -39,7 +39,7 @@ function energy(value: string): string { return `${units(value, 3)} kWh`; }
 function teusd(value: string): string { return `${units(value, 6)} TEUSD`; }
 
 async function backendGet<T>(path: string): Promise<T> {
-  const base = process.env.B27_BACKEND_URL;
+  const base = (process.env.BACKEND_API_URL ?? process.env.B27_BACKEND_URL);
   const key = process.env.TRADING_API_READ_ADMIN_KEY;
   if (!base || !key) throw new Error('Dashboard backend is not configured');
   const response = await fetch(new URL(path, base), {
@@ -93,7 +93,7 @@ export default async function TradingWalletPanels({ userId, from, to }: { userId
         {wallet ? (
           <>
             <div className="grid gap-4 lg:grid-cols-2">
-              <B27LiveTeusdBalance userId={userId} />
+              <LiveTokenBalance userId={userId} />
               <TradingTotalsCard totals={wallet.recordedTradingActivity.hederaTestnet} />
             </div>
             <p className="mt-4 text-xs text-slate-400">
@@ -155,7 +155,7 @@ export default async function TradingWalletPanels({ userId, from, to }: { userId
                     <td className="whitespace-nowrap px-4 py-4 tabular-nums">{energy(trade.quantityWh)}</td>
                     <td className="whitespace-nowrap px-4 py-4 tabular-nums">{teusd(trade.expectedPaymentBaseUnits)}</td>
                     <td className="px-4 py-4">
-                      <B27OnchainVerification
+                      <OnchainVerification
                         userId={userId}
                         allocationId={trade.allocationId}
                         network={trade.network}

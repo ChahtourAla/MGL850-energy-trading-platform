@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import MatchingHistoryPanel from '../../components/MatchingHistoryPanel';
 import TradeLifecyclePanel from '../../components/TradeLifecyclePanel';
-import B30AllHouseholds from '../../components/B30AllHouseholds';
+import HouseholdOverview from '../../components/HouseholdOverview';
 
 type Query = { userId?: string; from?: string; to?: string };
 
@@ -33,7 +33,7 @@ export default async function DetailsPage({ searchParams }: { searchParams: Prom
           </section>
         )}
         <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
-          <B30AllHouseholds from={`${from}T00:00:00Z`} to={`${to}T00:00:00Z`} />
+          <HouseholdOverview from={`${from}T00:00:00Z`} to={`${to}T00:00:00Z`} />
         </section>
         {userId && (
           <details className="rounded-2xl border border-slate-800 bg-slate-900 p-6">

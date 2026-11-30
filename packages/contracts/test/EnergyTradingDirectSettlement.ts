@@ -1,6 +1,6 @@
 import {expect} from 'chai';
 import {network} from 'hardhat';
-import {buildSettlement,planCommitment} from '../src/b23-identity.js';
+import {buildSettlement,planCommitment} from '../src/settlement-identity.js';
 import {readFileSync} from 'node:fs';
 const {ethers}=await network.create();
 const id=(s:string)=>ethers.id(s);
@@ -8,7 +8,7 @@ const id=(s:string)=>ethers.id(s);
 describe('B23 Direct settlement',function(){
  async function fixture(mock=false){
   const [admin,operator,pauser,buyer,seller,other]=await ethers.getSigners();
-  const token: any=await ethers.deployContract(mock?'B23MockToken':'TestEnergyUSD',mock?[]:[admin.address]);
+  const token: any=await ethers.deployContract(mock?'SettlementMockToken':'TestEnergyUSD',mock?[]:[admin.address]);
   const contract=await ethers.deployContract('EnergyTradingDirectSettlement',[await token.getAddress(),admin.address,operator.address,pauser.address]);
   await token.mint(buyer.address,100000n);await token.connect(buyer).approve(await contract.getAddress(),100000n);
   const chainId=(await ethers.provider.getNetwork()).chainId;
@@ -75,7 +75,7 @@ describe('B23 Direct settlement',function(){
  });
  it('rejects invalid constructor configurations',async()=>{
   const [a,b,c]=await ethers.getSigners();await expect(ethers.deployContract('EnergyTradingDirectSettlement',[ethers.ZeroAddress,a.address,b.address,c.address])).to.be.revert(ethers);
-  const token=await ethers.deployContract('TestEnergyUSD',[a.address]);await expect(ethers.deployContract('EnergyTradingDirectSettlement',[await token.getAddress(),a.address,a.address,c.address])).to.be.revert(ethers);const bad=await ethers.deployContract('B23WrongDecimals');await expect(ethers.deployContract('EnergyTradingDirectSettlement',[await bad.getAddress(),a.address,b.address,c.address])).to.be.revert(ethers);await expect(ethers.deployContract('EnergyTradingDirectSettlement',[b.address,a.address,b.address,c.address])).to.be.revert(ethers);
+  const token=await ethers.deployContract('TestEnergyUSD',[a.address]);await expect(ethers.deployContract('EnergyTradingDirectSettlement',[await token.getAddress(),a.address,a.address,c.address])).to.be.revert(ethers);const bad=await ethers.deployContract('WrongDecimalsToken');await expect(ethers.deployContract('EnergyTradingDirectSettlement',[await bad.getAddress(),a.address,b.address,c.address])).to.be.revert(ethers);await expect(ethers.deployContract('EnergyTradingDirectSettlement',[b.address,a.address,b.address,c.address])).to.be.revert(ethers);
  });
  it('rejects every changed signed term without consuming replay state',async()=>{
   const x=await fixture(),v=x.build(),sig=await x.buyer.signTypedData(v.domain,v.types,v.terms);
@@ -95,7 +95,7 @@ describe('B23 Direct settlement',function(){
   await x.token.connect(x.buyer).approve(await other.getAddress(),100000);await expect(other.connect(x.operator).settle(v.terms,sig)).to.be.revertedWithCustomError(other,'InvalidSignature');
  });
  it('reproduces the shared fixed EIP-712 and plan commitment vector',()=>{
-  const vector=JSON.parse(readFileSync(new URL('../../shared/fixtures/b23-settlement-vector.json',import.meta.url),'utf8'));
+  const vector=JSON.parse(readFileSync(new URL('../../shared/fixtures/settlement-signature-vector.json',import.meta.url),'utf8'));
   expect(planCommitment(vector.value.marketId,vector.value.snapshotHash,vector.manifestHash,vector.allocationIds)).eq(vector.value.planCommitment);
   expect(ethers.TypedDataEncoder.hash(vector.domain,vector.types,vector.value)).eq(vector.settlementId);
  });

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import EnergyHistoryChart from '../components/EnergyHistoryChart';
 import TradingWalletPanels from '../components/TradingWalletPanels';
-import B34DayCoveragePanel from '../components/B34DayCoveragePanel';
+import DailyMarketCoverage from '../components/DailyMarketCoverage';
 
 type Household = { userId: string; name: string; energyType: string | null };
 type EnergyHour = {
@@ -24,7 +24,7 @@ type EnergyOverview = {
 type Query = { userId?: string; day?: string; from?: string; to?: string };
 
 async function backendGet<T>(path: string): Promise<T> {
-  const base = process.env.B27_BACKEND_URL;
+  const base = (process.env.BACKEND_API_URL ?? process.env.B27_BACKEND_URL);
   const key = process.env.TRADING_API_READ_ADMIN_KEY;
   if (!base || !key) throw new Error('Dashboard backend connection is not configured.');
   const response = await fetch(new URL(path, base), {
@@ -320,7 +320,7 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Query> }) {
             </section>
           )}
 
-          {selectedUser && !error && oneDay && <B34DayCoveragePanel day={oneDay} />}
+          {selectedUser && !error && oneDay && <DailyMarketCoverage day={oneDay} />}
 
           {selectedUser && !error && (
             <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6">

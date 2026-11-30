@@ -49,7 +49,7 @@ function decimal(value: string, places: number): string {
 }
 
 async function getLifecycle(userId: string, from: string, to: string): Promise<LifecycleResponse> {
-  const base = process.env.B27_BACKEND_URL;
+  const base = (process.env.BACKEND_API_URL ?? process.env.B27_BACKEND_URL);
   const key = process.env.TRADING_API_READ_ADMIN_KEY;
 
   if (!base || !key) {

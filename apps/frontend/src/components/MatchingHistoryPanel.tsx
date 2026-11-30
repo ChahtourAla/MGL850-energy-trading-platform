@@ -19,7 +19,7 @@ function fixed(value: string, decimals: number): string {
 }
 
 export default async function MatchingHistoryPanel({ userId, from, to }: { userId: string; from: string; to: string }) {
-  const base = process.env.B27_BACKEND_URL;
+  const base = (process.env.BACKEND_API_URL ?? process.env.B27_BACKEND_URL);
   const key = process.env.TRADING_API_READ_ADMIN_KEY;
   let history: MatchingHistory | null = null;
 

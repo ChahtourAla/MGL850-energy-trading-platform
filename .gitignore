@@ -82,3 +82,12 @@ htmlcov/
 # Temporary diagnostics
 /apps/backend/scripts/b38-gas-check.mjs
 /apps/backend/scripts/b38-permission-check.mjs
+
+# Local development exports (not runtime dependencies)
+/.agents/
+/.claude/
+/.windsurf/
+/files/
+/skills-lock.json
+/MGL850_B26_*.patch
+/MGL850_B26_*.ps1

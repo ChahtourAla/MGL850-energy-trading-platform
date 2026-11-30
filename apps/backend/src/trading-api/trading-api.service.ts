@@ -8,10 +8,10 @@ import {
   assertUuid, parsePage, hasParticipant, checkTradeSource, publicMatch,
   publicTrade, publicDelivery, publicIntent, paginate, verifyOnChainLink,
   parsePreflightBody, previewOperation,
-} from '../../scripts/b18-api-core.mjs';
+} from '../../scripts/trading-api-core.mjs';
 
 /**
- * Authenticated read model over the B12–B17 canonical PostgreSQL records.
+ * Authenticated read model over the B12–Escrow recovery canonical PostgreSQL records.
  * NO private wallet access, signing, process spawning or writes.
  */
 @Injectable()

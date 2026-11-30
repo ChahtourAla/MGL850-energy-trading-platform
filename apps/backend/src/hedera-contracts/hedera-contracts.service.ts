@@ -3,15 +3,15 @@ import { ConfigService } from '@nestjs/config';
 import {
   createHederaContractReader,
   type HederaContractReader,
-  type B13DeploymentStatus,
-  type B13Trade,
-  type B13ReceiptEvent,
-} from '../../scripts/b13-contract-client.mjs';
+  type EscrowDeploymentStatus,
+  type EscrowTrade,
+  type EscrowReceiptEvent,
+} from '../../scripts/escrow-contract-client.mjs';
 
 /**
- * Read-only B13 gateway to deployed Hedera contracts.
+ * Read-only Escrow contract gateway to deployed Hedera contracts.
  * No keys, signers, private-wallet access, transaction submission or public routes.
- * Exported to future trade/oracle modules only; B14 adds carefully guarded writes.
+ * Exported to future trade/oracle modules only; Trade funding adds carefully guarded writes.
  */
 @Injectable()
 export class HederaContractsService implements OnModuleDestroy {
@@ -36,11 +36,11 @@ export class HederaContractsService implements OnModuleDestroy {
     return this.reader;
   }
 
-  async verifyDeployment(): Promise<B13DeploymentStatus> {
+  async verifyDeployment(): Promise<EscrowDeploymentStatus> {
     return this.getReader().verifyDeployment();
   }
 
-  async readTrade(onChainTradeId: string): Promise<B13Trade> {
+  async readTrade(onChainTradeId: string): Promise<EscrowTrade> {
     return this.getReader().getTrade(onChainTradeId);
   }
 
@@ -52,7 +52,7 @@ export class HederaContractsService implements OnModuleDestroy {
     return this.getReader().hasOperatorRole(operatorAddress);
   }
 
-  async readReceiptEvents(txHash: string): Promise<{txHash: string; events: B13ReceiptEvent[]}> {
+  async readReceiptEvents(txHash: string): Promise<{txHash: string; events: EscrowReceiptEvent[]}> {
     return this.getReader().readReceiptEvents(txHash);
   }
 
